@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>群青 · YOASOBI | Mio’s Songbook</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:24px 4%;max-width:1140px;background:#faf8f3;color:#202843;font:16px/1.6 system-ui}a{color:#3257a5;text-decoration:none;font-weight:600}header{margin-top:16px;border-radius:20px;padding:28px 5%;background:radial-gradient(circle at 88% 16%,#ffd59c 0 5%,transparent 5.2%),repeating-radial-gradient(circle at 88% 16%,transparent 0 13px,#ffffff18 14px 15px),linear-gradient(115deg,#142551,#2962cb);color:white}h1{font-size:46px;margin:4px 0}small{letter-spacing:2px}main{display:grid;grid-template-columns:1fr 320px;gap:5%}aside{position:sticky;top:8px;align-self:start}h2{font-size:19px;margin:22px 0 9px}p,footer{font-size:14px;color:#52607d}article{border-top:1px solid #cdd5e3;margin-top:16px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}button{background:#e6edfc;color:#204389;border:none;font:bold 16px system-ui;border-radius:6px;padding:12px 3px;cursor:pointer}button:hover,button.active{background:#244d9a;color:white}.grid div{background:white;display:flex;justify-content:space-evenly;border-left:2px solid #94a7ce}.grid button{background:none;color:#234d99}.grid button:hover,.grid button.active{background:#dae6ff}#keys{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}#keys button{font-size:14px}figure{margin:12px auto;text-align:center;font-weight:bold;background:#edf1fc;padding:12px;border-radius:14px}svg{display:block;width:136px;margin:auto}textarea{width:100%;font:16px/1.6 system-ui;margin-top:10px;resize:vertical;background:transparent;border:1px dashed #bec8dc;border-radius:7px;padding:6px}footer{margin:24px 0}#print{padding:10px 20px}
+@media(max-width:850px){main{display:flex;flex-direction:column}aside{position:static;order:-1}figure{display:flex;align-items:center;justify-content:space-evenly}svg{margin:0;width:95px}.grid button{font-size:14px}header{font-size:14px}}
+@media print{main{display:block}aside{display:none}article{break-inside:avoid}header{color:black;padding:0}textarea:placeholder-shown{display:none}.grid button{padding:4px}h2{margin:6px}}
+</style>
+<a href="../index.html">← 歌曲目錄</a>
+<header><small>YOASOBI　/　GUNJŌ</small><h1>群青</h1>KEY　B♭　 ·　 PLAY　G　 ·　 CAPO　3　 ·　 ♩ 135</header>
+<main><section><h2>分段練習譜　4/4</h2><p>每格一小節，兩個和弦時各彈兩拍。點和弦看按法。以下節選常用段落，已簡化低音與過門。</p>
+<div id="score"></div><p id="status">歌詞與筆記只存在目前瀏覽器。</p></section>
+<aside id="guide"><h2>和弦按法</h2><div id="keys"></div><figure id="diagram" aria-live="polite"></figure>
+<p>左起為第 6 到第 1 弦。× 不彈，○ 空弦，從移調夾旁邊算第 1 格。</p>
+<h2>刷弦練習</h2><pre>1 & 2 & 3 & 4 &
+↓ · ↓ ↑ · ↑ ↓ ↑</pre><p>先用 70 BPM 練習，空拍時右手繼續擺動。副歌先練 Bm7 換到 Em，再逐步加速。</p>
+<button id="print" onclick="window.print()">列印練習譜</button></aside></main>
+<footer><a href="https://www.ufret.jp/song.php?data=69311" target="_blank">歌詞與完整段落 ↗</a>　<a href="https://kanpu8.com/chords/gunjou/" target="_blank">參考和弦 ↗</a>　<a href="https://er-music.jp/analysis/1614/" target="_blank">和聲分析 ↗</a></footer>
+<script>
+const shapes={Cmaj7:'x32000',B7:'x21202',Em:'022000',G:'320003',Dm7:'xx0211',G7:'320001',D7:'xx0212',C:'x32010',Bm7:'x20202',D:'xx0232'};
+const parts=[
+['A　主歌','Cmaj7|Cmaj7|B7|Em G|Cmaj7|B7|Em|Dm7 G7'],
+['B　合唱段','Cmaj7|Cmaj7|G|G|Cmaj7|D7|G|B7'],
+['C　副歌前半','Cmaj7|D7 C|Bm7|Em D|Cmaj7|B7|Em|Dm7 G7'],
+['C′　副歌後半練習','Cmaj7|D7 C|B7|Em G|Cmaj7|D7|G|G']];
+const $=id=>document.getElementById(id);
+function show(n){
+ const f=shapes[n];let svg='<svg viewBox="0 0 120 122">';
+ for(let i=0;i<6;i++){
+ let x=10+i*20;
+ svg+='<path stroke="#566688" d="M'+x+' 22V118"/>';
+ svg+=+f[i]?'<circle cx="'+x+'" cy="'+(10+24*f[i])+'" r="8" fill="#214998"/>':'<text x="'+x+'" y="16" text-anchor="middle">'+(f[i]=='x'?'×':'○')+'</text>';
+ }
+ for(let y=22;y<=118;y+=24)svg+='<path stroke="#566688" d="M10 '+y+'h100"/>';
+ $('diagram').innerHTML='<span>'+n+'</span>'+svg+'</svg><code>'+f+'</code>';
+ document.querySelectorAll('[data-name]').forEach(b=>b.classList.toggle('active',b.dataset.name===n));
+}
+function chord(n){let b=document.createElement('button');b.textContent=b.dataset.name=n;b.onclick=()=>{show(n);if(innerWidth<=850&&b.closest('article')){const d=$('diagram').cloneNode(true);d.removeAttribute('id');document.querySelector('.inline')?.remove();d.className='inline';b.closest('.grid').after(d);d.scrollIntoView({block:'nearest'})}else document.querySelector('.inline')?.remove()};return b}
+Object.keys(shapes).forEach(n=>$('keys').append(chord(n)));
+parts.forEach(([name,score],i)=>{
+ const a=document.createElement('article');a.innerHTML='<h2>'+name+'</h2><div class="grid"></div><textarea rows="2" placeholder="貼上這段歌詞或寫下練習筆記" aria-label="'+name+'筆記"></textarea>';
+ for(const bar of score.split('|')){let box=document.createElement('div');bar.split(' ').forEach(n=>box.append(chord(n)));a.querySelector('.grid').append(box)}
+ $('score').append(a);const t=a.querySelector('textarea'),k='mio-gunjo-'+i;
+ function size(){t.style.height='auto';t.style.height=t.scrollHeight+4+'px'}
+ function warn(){$('status').textContent='無法儲存，請在離開前複製筆記。'}
+ try{t.value=localStorage.getItem(k)||''}catch{warn()}
+ t.oninput=()=>{size();try{localStorage.setItem(k,t.value)}catch{warn()}};size()
+});show('Cmaj7')
+</script></html>
