@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mio 的吉他譜收藏</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:0 5% 50px;max-width:1180px;background:#faf8f3;color:#242039;font:16px/1.55 system-ui,"Microsoft JhengHei",sans-serif}
+header,nav,.tools,.row,footer{display:flex;align-items:center;gap:14px}
+header,footer{justify-content:space-between}
+header{height:80px;font-weight:800;font-size:19px}
+small,footer{font:600 12px monospace;letter-spacing:1.5px;color:#716884}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#251f40;color:white;border-radius:23px;padding:44px 5%}
+.hero svg{position:absolute;right:-10px;top:0;height:100%;z-index:-1}
+.hero small{color:#ffbf82;letter-spacing:3px}
+h1{font-size:clamp(32px,5vw,52px);margin:8px 0 24px;letter-spacing:1px}
+label{display:flex;align-items:center;gap:12px;background:white;padding:0 18px;border-radius:12px;width:min(460px,65%);color:#514a69}
+input,button,select{font:inherit;color:inherit}
+input{border:none;width:100%;min-width:0;height:52px;background:none;outline:none}
+label:focus-within{outline:3px solid #ffa965}
+.tools{justify-content:space-between;margin:32px 0 16px;flex-wrap:wrap}
+button,select{background:transparent;border:0;cursor:pointer;border-radius:9px;padding:9px 13px;font-size:14px;font-weight:600}
+button[aria-pressed=true]{background:#e9e2fa;color:#5c3899}
+button:hover,select:hover{background:#eee9f5}
+select{border:1px solid #dcd7e1}
+nav{gap:4px}
+.row{padding:20px 22px;background:white;border:1px solid #e4dfea;border-radius:15px;margin-bottom:12px;position:relative}
+.row:hover,.row:focus-within{border-color:#a08cc7}
+.disc{background:radial-gradient(circle,#fff 3%,#ffb370 4% 19%,transparent 20%),repeating-radial-gradient(circle,#302748 0 3px,#685789 4px 5px);width:58px;height:58px;border-radius:50%;flex:none}
+a{color:inherit;text-decoration:none;font-size:20px;font-weight:750;overflow-wrap:anywhere}
+a:after{position:absolute;inset:0;content:''}
+.info{flex:1;min-width:0}
+.artist{font-size:14px;color:#736984}
+.stats{display:grid;grid-template-columns:repeat(4,70px);font-weight:700}
+.stats small{display:block;font-size:11px;margin-bottom:3px}
+.star{position:relative;font-size:26px;padding:4px 10px;color:#71529e}
+.star[aria-pressed=true]{color:#b96112;background:#fff0db}
+.arrow{color:#6643a0;font-size:22px}
+footer{margin-top:30px;padding-top:18px;border-top:1px solid #ddd7e6;letter-spacing:0;font:13px system-ui}
+#empty{text-align:center;padding:32px;color:#72668c}
+@media(max-width:760px){header{height:64px}.hero{padding:30px 20px}.hero svg{opacity:.3;right:-120px}label{width:100%}.row{flex-wrap:wrap;padding:17px;gap:12px}.stats{order:5;width:100%;grid-template-columns:repeat(4,1fr);padding-top:12px;border-top:1px solid #eee}.disc{width:44px;height:44px}.arrow{display:none}.tools{gap:8px;margin-top:20px}button,select{padding:9px}a{font-size:18px}footer{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header><span>♫　Mio’s Songbook</span><small>GUITAR / TAB</small></header>
+<main>
+<div class="hero">
+<svg viewBox="0 0 410 260" aria-hidden="true">
+<g transform="rotate(-32 200 130)">
+<path fill="#aa97ec" d="M-10 130C-10 44 67 8 126 48C169 77 188 22 235 57C289 97 276 189 227 211C182 233 161 189 123 214C61 256-10 218-10 130"/>
+<circle cx="186" cy="130" r="47" fill="none" stroke="#292143" stroke-width="2"/>
+<circle cx="186" cy="130" r="40" fill="#292143"/>
+<path stroke="#ffbe80" stroke-width="54" d="M238 130H490"/>
+<path stroke="#382b53" stroke-width="2" d="M250 103v54m21 0v-54m24 0v54m27 0v-54m30 0v54m34 0v-54"/>
+<path stroke="#292143" stroke-width="16" d="M67 91v78"/>
+<path stroke="#fff4d8" stroke-width="1.4" d="M67 110H490M67 118H490M67 126H490M67 134H490M67 142H490M67 150H490"/>
+</g><path fill="#ffbe80" d="M65 14q0 25 24 25q-24 0-24 25q0-25-24-25q24 0 24-25M346 161q0 34 33 34q-33 0-33 34q0-34-33-34q33 0 33-34"/>
+</svg>
+<small>CHORDS &amp; LYRICS</small>
+<h1>我的吉他譜收藏</h1>
+<label><svg style="position:static;height:21px;opacity:1;z-index:auto" width="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg><input id="search" type="search" placeholder="搜尋歌名、歌手或和弦" aria-label="搜尋歌名、歌手或和弦"></label>
+</div>
+<div class="tools"><nav><button id="all" aria-pressed="true">全部曲目</button><button id="fav" aria-pressed="false">★ 最愛</button></nav>
+<select id="sort" aria-label="排序"><option value="new">最新加入</option><option value="title">歌名排序</option><option value="artist">歌手排序</option><option value="bpm">速度由慢到快</option></select></div>
+<div id="list"></div>
+<div id="empty" hidden><p id="message"></p><button id="reset">顯示全部歌曲</button></div>
+<footer><span id="count" role="status"></span><span>點歌名開譜 · 星號收藏在本機瀏覽器</span></footer>
+</main>
+<script>
+// ===== 曲目清單：新增歌曲只要修改這裡 =====
+// 1. 將新譜的 HTML 檔放入 songs 資料夾。
+// 2. 複製下方一整行 { ... }, 放到第一首上方，修改內容，保留結尾逗號。
+// file 只填檔名（包含 .html），大小寫要和 GitHub 上完全一致。
+// 不知道的欄位可填空字串 ""。chords 可同時列出原調與移調夾指法。
+const songs = [
+  { title:"Made My Night", artist:"LE SSERAFIM", key:"Dm", play:"Am", capo:5, bpm:125, chords:"Am7 Dm7 G Gm7 C", file:"Made-My-Night.html" },
+];
+// ===== 曲目清單結束 =====
+const byId=id=>document.getElementById(id);
+let only=false,stars=new Set();
+const storageKey='mio-guitar:'+location.pathname;
+try{stars=new Set(JSON.parse(localStorage.getItem(storageKey)||'[]'))}catch{}
+function el(tag,cls,value){
+ const node=document.createElement(tag);node.className=cls;
+ if(value!=null)node.textContent=value;
+ return node;
+}
+function render(){
+ const terms=byId('search').value.trim().toLowerCase().split(/\s+/);
+ const order=byId('sort').value;
+ const found=songs.filter(s=>(!only||stars.has(s.file))&&terms.every(t=>[s.title,s.artist,s.key,s.play,s.chords].join(' ').toLowerCase().includes(t)));
+ if(order!=='new')found.sort((a,b)=>order==='bpm'?(+a.bpm||Infinity)-(+b.bpm||Infinity):a[order].localeCompare(b[order],'zh-TW'));
+ byId('all').setAttribute('aria-pressed',!only);
+ byId('fav').setAttribute('aria-pressed',only);
+ byId('count').textContent='顯示 '+found.length+' / '+songs.length+' 首';
+ byId('empty').hidden=found.length>0;
+ byId('message').textContent=only&&!stars.size?'點歌曲旁的 ☆，把想練的歌加入最愛。':'找不到符合的歌曲，試試其他關鍵字。';
+ const list=byId('list');list.replaceChildren();
+ for(const s of found){
+  const row=el('article','row'),info=el('div','info'),link=el('a','',s.title);
+  link.href='songs/'+encodeURIComponent(s.file);
+  info.append(link,el('div','artist',s.artist));
+  const stats=el('div','stats');
+  for(const k of ['key','play','capo','bpm']){
+   const cell=el('div','');cell.append(el('small','',k.toUpperCase()),String(s[k]===0?0:s[k]||'—'));stats.append(cell);
+  }
+  const saved=stars.has(s.file),star=el('button','star',saved?'★':'☆');
+  star.setAttribute('aria-label','收藏 '+s.title);star.setAttribute('aria-pressed',saved);
+  star.onclick=()=>{if(saved)stars.delete(s.file);else stars.add(s.file);
+   try{localStorage.setItem(storageKey,JSON.stringify([...stars]))}catch{document.querySelector('footer span:last-child').textContent='瀏覽器無法儲存，最愛僅在本次有效'}
+   render()};
+  row.append(el('div','disc'),info,stats,star,el('span','arrow','↗'));list.append(row);
+ }
+}
+byId('all').onclick=()=>{only=false;render()};
+byId('fav').onclick=()=>{only=true;render()};
+byId('reset').onclick=()=>{byId('search').value='';only=false;render()};
+byId('search').oninput=byId('sort').onchange=render;
+render();
+</script></body></html>

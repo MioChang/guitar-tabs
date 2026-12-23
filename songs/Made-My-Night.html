@@ -1,0 +1,74 @@
+<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Made My Night • 吉他彈唱譜</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1150px;padding:32px 5%;background:#faf8f3;color:#242039;font:16px/1.6 system-ui}header{background:#221f39;color:white;position:relative;padding:30px 5%;border-radius:20px;overflow:hidden}header:before{content:'';position:absolute;width:350px;height:350px;right:-65px;top:-40px;border-radius:50%;background:radial-gradient(circle,#221f39 2%,#ffbe78 2% 20%,transparent 20%),repeating-radial-gradient(circle,#8173bc 0 1px,#423b71 2px 6px);transform:rotate(-20deg)}header>*{position:relative}h1{font:bold italic clamp(34px,6vw,68px)/1 Georgia;margin:14px 0 20px}small{letter-spacing:2px;color:#ffc68d;font-weight:bold}header div{word-spacing:5px}main{display:grid;grid-template-columns:1fr 330px;gap:5%}aside{grid-column:2;grid-row:1;position:sticky;top:10px;align-self:start}h2{font-size:19px;margin:24px 0 12px}a{color:#644aa3;text-decoration:none;font-size:14px}button{background:#ebe6f6;color:#503780;border:none;border-radius:10px;padding:10px 15px;font-weight:bold;cursor:pointer}button:hover,button.on{background:#503780;color:white}article{border-top:1px solid #dad6db;padding:13px 0;display:grid;grid-template-columns:110px 1fr;gap:8px}strong{font-size:15px}b{display:inline-block;font:bold 21px monospace;color:#6445a5;min-width:53px}p,footer,textarea{font:14px/1.6 system-ui;color:#635f70}textarea{display:block;width:100%;resize:vertical;min-height:27px;background:transparent;border:0;padding:0}#charts{display:flex;text-align:center;justify-content:space-between;background:#f0ecf7;border-radius:15px;margin-top:16px;padding:13px 4px}figure{margin:0;width:32%;font:bold 17px monospace}svg{display:block;width:100%}nav{display:flex;justify-content:space-between;align-items:baseline}footer{padding:20px 0}summary{cursor:pointer}
+@media(max-width:850px){main{display:flex;flex-direction:column}aside{position:static}#charts{max-width:365px}header:before{opacity:.32}article{grid-template-columns:85px 1fr}b{min-width:43px;font-size:18px}body{padding:14px 4%}}
+@media print{body{padding:0}header{color:black;padding:0}header:before,button,nav a{display:none}main{display:grid;grid-template-columns:1fr 270px;gap:12px}aside{position:static}article{padding:5px 0;break-inside:avoid}textarea::placeholder{color:transparent}h1{font-size:32px}}
+.verse{min-width:0;font-size:17px;line-height:1.45}.ly{margin:0 0 7px;break-inside:avoid}.word{display:inline-block;position:relative;padding-top:22px;vertical-align:baseline}.word b{position:absolute;top:0;left:0;font-size:16px;min-width:0}.mark{min-width:35px}.fill{color:#736685;font-size:14px;margin:8px 0}.fill b{font-size:16px;min-width:42px}article{align-items:start}article strong{position:sticky;top:6px} @media(max-width:600px){article{display:block}article strong{position:static;display:flex;gap:12px;margin-bottom:10px}article br{display:none}.verse{font-size:16px}}@media print{.verse{font-size:13px}.word{padding-top:16px}.word b{font-size:13px}article strong{position:static}.ly{margin:0}aside{position:static}}
+</style>
+<header><small>LE SSERAFIM　 /　THE LOBBY</small><h1>Made My Night</h1><div>KEY <strong>Dm</strong>　 PLAY <strong id="play">Am</strong>　 CAPO <strong id="cap">5</strong>　 ♩ ≈ 125</div></header>
+<main><aside><h2>吉他按法</h2><button class="on" onclick="draw(0)">Capo 5 ・ Am</button> <button onclick="draw(1)">不夾 ・ Dm</button>
+<div id="charts"></div>
+<p>左起第 6 弦到第 1 弦，從粗到細。<br>× 不彈，○ 空弦。夾移調夾時，從夾子下方第一格算第 1 格。</p>
+<p id="tip"></p>
+<h2>刷法練習　4/4</h2>
+<pre style="font:bold 18px/1.7 monospace">1 & 2 & 3 & 4 &
+↓ · ↓ ↑ · ↑ ↓ ↑</pre>
+<p>↓ 下刷　↑ 上刷　· 空揮<br>先每拍下刷，換和弦順了再加上刷。</p>
+<button onclick="window.print()">列印樂譜</button></aside>
+<section><nav><h2>吉他彈唱譜</h2><a target="_blank" href="https://www.kpopchords.com/le-sserafim-made-my-night-chords-lyrics.html">參考歌譜 ↗</a></nav>
+<p>點時間跳到影片段落（約 ±2 秒）。和弦標在建議換和弦的字上方，空白處延續前一個和弦。換和弦位置為估計值。</p><div id="sheet"></div></section></main>
+<footer>依 THE LOBBY 版本分析整理的簡化伴奏，刷法為練習建議。　<a href="https://youtu.be/ZdgVpnHq70o" target="_blank">原影片 ↗</a>　<a href="https://ukutabs.com/l/le-sserafim/made-my-night/" target="_blank">參考譜 ↗</a></footer>
+<script>
+const pre=`0Our friction’s chemical
+I’m 1flesh and you’re the bone
+0We’re far from typical
+But 1whoa`;
+const chorus=`You just made my 0night
+I feel better 1now
+2You just made my 0night
+Got me figured 1out
+2Feelings got me 0high
+Oh baby it’s just science
+1No you and I 2can’t deny 0it
+We’re forever 1now
+You just made my 0night`;
+const end=`Made my made 1my made 2my 0night
+Made my made 1my
+You just made my 0night`;
+const rows=[
+[5,'前奏','','01201'],
+[16,'主歌 1',`0Everyone’s leaving here except 1you 2and
+0I'm not sure how to feel to tell you the 1truth
+0You’re like a mirror I can see 1through 2
+Your 0eyes are looking right back
+You know my 1future and past oh`],
+[31,'預副歌 1',pre],[38,'副歌 1',chorus,'1201'],
+[62,'主歌 2',`0Let’s not go home, let’s keep on 1dancing 2
+0Turn off my minds and start a chain 1reaction
+Where the 0contrast and light
+When I look at my 1life 2
+Your 0eyes are looking right back
+You know my 1future and past oh`],
+[78,'預副歌 2',pre],[84,'副歌 2',chorus],[101,'延伸副歌',chorus],
+[117,'尾奏',end+'\n'+end.replace(/0night$/,'3night')]];
+function score(data){
+let chord=i=>i=='3'?'N.C.':data[i][0];
+document.querySelector('#sheet').innerHTML=rows.map(([t,n,ly,fill])=>{
+let lines=!ly?"":ly.split('\n').map(line=>'<div class="ly">'+line.split(' ').map(w=>{
+let has=/^[0-3]/.test(w);
+return '<span class="word '+(has?'mark':'')+'">'+(has?'<b>'+chord(w[0])+'</b>'+w.slice(1):w)+'</span>'}).join(' ')+'</div>').join('');
+return '<article><strong>'+n+'<br><a target="_blank" href="https://youtu.be/ZdgVpnHq70o?t='+t+'">▶ '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0')+'</a></strong><div class="verse">'+lines+(fill?'<div class="fill">'+(t===38?'間奏　':'')+[...fill].map(i=>'<b>'+chord(i)+'</b>').join('')+'</div>':'')+(t===117?'<p>N.C. 停止刷弦，讓人聲收尾。</p>':'')+'</div></article>'}).join('')}
+function draw(m){
+let data=m?[['Dm7','xx0211'],['Gm7','353333'],['C','x32010']]:[['Am7','x02010'],['Dm7','xx0211'],['G','320003']];
+document.getElementById("play").textContent=m?'Dm':'Am';cap.textContent=m?'0':'5';
+tip.textContent=m?'Gm7 用食指橫按第 3 格，無名指按第 5 弦第 5 格。':'Dm7 用食指小橫按第 1、2 弦第 1 格，中指按第 3 弦第 2 格。';
+document.querySelectorAll('aside button').forEach((e,i)=>e.classList.toggle('on',m===i));
+charts.innerHTML=data.map(([name,f])=>{
+let s='<svg viewBox="0 0 104 132">';
+for(let i=0;i<6;i++){let x=12+i*16,y=24+i*19;
+s+='<path stroke="#716985" d="M'+x+' 24V119 M12 '+y+'H92"/>';
+s+=+f[i]?'<circle fill="#62469a" cx="'+x+'" cy="'+(14.5+19*f[i])+'" r="7"/>':'<text text-anchor="middle" font-size="13" x="'+x+'" y="17">'+(f[i]=='x'?'×':'○')+'</text>'}
+return '<figure>'+name+s+'</svg><small style="color:#554770;font-size:12px">'+f+'</small></figure>'}).join('');
+score(data)}
+draw(0)
+</script></html>
