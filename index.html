@@ -74,9 +74,15 @@ footer{margin-top:30px;padding-top:18px;border-top:1px solid #ddd7e6;letter-spac
 // file 只填檔名（包含 .html），大小寫要和 GitHub 上完全一致。
 // 不知道的欄位可填空字串 ""。chords 可同時列出原調與移調夾指法。
 const songs = [
+  { title:"我們愛（讓世界不一樣）", artist:"讚美之泉", key:"D → F", play:"A → C", capo:5, bpm:67, chords:"我們愛 讓世界不一樣 We Will Love We Can Make a Difference 讚美之泉 Stream of Praise 敬拜 詩歌 D E A E7sus4 E/G# F#m7 A/C# Bm7 C#/F A/E B7/D# A7 Dm C#m7 B7 E7 Fdim7 Dm7 Em7 F G C Am Gm7 C7 C/E G/B E7/G# F#dim", file:"We-Will-Love.html" },
+  { title:"我們的愛", artist:"F.I.R. 飛兒樂團", key:"Fm", play:"Em", capo:1, bpm:68, chords:"我們的愛 我们的爱 Our Love FIR F.I.R. 飛兒 飞儿 Em C G D Am Bm Cmaj7 D/F# G/D B7sus4 B7 Esus4 E F#m7b5 F Eb Bb Db Ab", file:"Our-Love.html" },
+  { title:"住在祢裡面", artist:"讚美之泉", key:"D → F", play:"D → F", capo:0, bpm:66, chords:"Abiding in You 住在你裡面 赞美之泉 Stream of Praise 詩歌 敬拜 D A/D G/D G Em Asus4 A A/G A/C# Bm D/A G/A F# G#dim A7 Bb/C F C/E Dm F/C Bb C Bdim Gm Bb/F C/F", file:"Abiding-in-You.html" },
+  { title:"滿有能力", artist:"讚美之泉", key:"B♭ → C", play:"G → A", capo:3, bpm:148, chords:"I Am Strengthened in Him Stream of Praise 滿有能力 赞美之泉 满有能力 G C D D/F# G/B A Am E E/G# A/C# B7 Bm", file:"Strengthened-in-Him.html" },
+  { title:"Bunny Girl", artist:"AKASAKI", key:"Fm → F♯m", play:"Em → Fm", capo:1, bpm:160, chords:"バニーガール 兔女郎 Fm F#m A♭ A Cmaj7 D7 B7 Em7 Bm C D Em D♯dim E7 D♭maj7 E♭7 C7 Fm7 F7 Cm7", file:"Bunny-Girl.html" },
+  { title:"Bad Apple!!", artist:"Ado", key:"E♭m / Em", play:"Am / B♭m", capo:6, bpm:138, chords:"バッドアップル 東方 Touhou nomico Alstroemeria Ebm D#m Am Fmaj7 G E7 Am/C Am/D Gbmaj7 G♭maj7 Ab A♭ Bbm B♭m", file:"Bad-Apple.html" },
   { title:"Secret of my heart", artist:"倉木麻衣", key:"B♭ / D♭", play:"A / C", capo:1, bpm:85, chords:"Mai Kuraki くらきまい 名偵探柯南 Detective Conan Bb Db A D/A Dmaj7 E F#m7 D C#7 B/D# Fmaj7 G Am7 C E7 Asus4 F Eb Bbsus4 Bb Db Csus4 Ab Dbmaj7 Emaj7 F# G#m B Ebsus4", file:"Secret-of-my-heart.html" },
   { title:"群青", artist:"YOASOBI", key:"B♭", play:"G", capo:3, bpm:135, chords:"Gunjou Gunjo Gunjō Bb Cmaj7 B7 Em G Dm7 G7 D7 C Bm7 D", file:"Gunjou.html" },
-  { title:"Made My Night", artist:"LE SSERAFIM", key:"Dm", play:"Am", capo:5, bpm:125, chords:"Am7 Dm7 G Gm7 C", file:"Made-My-Night.html" },
+  { title:"Made My Night", artist:"LE SSERAFIM", key:"Dm", play:"Am", capo:5, bpm:124, chords:"Am7 Dm7 G Gm7 C", file:"Made-My-Night.html" },
 ];
 // ===== 曲目清單結束 =====
 const byId=id=>document.getElementById(id);
