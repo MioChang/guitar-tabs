@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "songId": "Bunny-Girl",
   "videoId": "RCltAg_iK0E",
-  "status": "Calibrated",
+  "status": "Verified",
   "bpm": 160,
   "meter": 4,
   "duration": 216.561,
@@ -15,6 +15,11 @@
     "https://www.ufret.jp/song.php?data=166706",
     "https://ja.chordwiki.org/wiki/Bunny+Girl%EF%BC%88AKASAKI%EF%BC%89"
   ],
+  "verification": {
+    "scope": "YouTube 同步",
+    "method": "使用者實際播放確認",
+    "previousStatus": "Calibrated"
+  },
   "beats": [
     {
       "time": 0.806,

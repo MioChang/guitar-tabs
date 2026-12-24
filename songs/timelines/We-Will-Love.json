@@ -2,20 +2,25 @@
   "schemaVersion": 1,
   "songId": "We-Will-Love",
   "videoId": "fUijjKO3lYU",
-  "status": "Calibrated",
+  "status": "Verified",
   "bpm": 67,
   "meter": 4,
   "duration": 316.1,
   "durationStatus": "exact",
   "firstBeat": 0.64,
   "tempoChanges": [],
-  "note": "67 BPM，首拍 0.64 秒，共 87 小節。依指定影片的音訊起音擬合拍網；以半拍格線每 20 秒檢查，300 秒前相位差都在 ±40 毫秒內，沒有持續單向漂移。和弦以公開譜為底，再以逐拍音高量測核對。第 61 小節（約 215.5 秒）起實音由 D 轉 F。尾奏較輕，拍點較不確定。尚未由使用者實播確認。",
+  "note": "67 BPM，首拍 0.64 秒，共 87 小節。依指定影片的音訊起音擬合拍網；以半拍格線每 20 秒檢查，300 秒前相位差都在 ±40 毫秒內，沒有持續單向漂移。和弦以公開譜為底，再以逐拍音高量測核對。第 61 小節（約 215.5 秒）起實音由 D 轉 F。尾奏較輕，拍點較不確定。",
   "sources": [
     "https://www.youtube.com/watch?v=fUijjKO3lYU",
     "https://polygonguitar.blogspot.com/2016/06/chord_83.html",
     "https://cantonhymn.net/song/%E6%88%91%E5%80%91%E6%84%9B%E8%AE%93%E4%B8%96%E7%95%8C%E4%B8%8D%E4%B8%80%E6%A8%A3/",
     "https://chordify.net/chords/we-will-love-we-can-make-a-difference-mv-13-streamofpraise"
   ],
+  "verification": {
+    "scope": "YouTube 同步",
+    "method": "使用者實際播放確認",
+    "previousStatus": "Calibrated"
+  },
   "beats": [
     {
       "time": 0.64,

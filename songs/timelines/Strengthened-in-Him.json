@@ -2,20 +2,25 @@
   "schemaVersion": 1,
   "songId": "Strengthened-in-Him",
   "videoId": "uTGPl8f-reQ",
-  "status": "Calibrated",
+  "status": "Verified",
   "bpm": 148,
   "meter": 4,
   "duration": 234.241,
   "durationStatus": "exact",
   "firstBeat": 1.093,
   "tempoChanges": [],
-  "note": "148 BPM，首拍 1.093 秒。依指定影片的起音與音高數值量測：全曲固定速度，0–220 秒每 20 秒相位差在 ±30 毫秒內；第 1 拍由和聲與低音變換判定。第 98 小節（約 158.4 秒）起由 B♭ 升到 C，第 140 小節（約 226.5 秒）收尾。尚未由使用者實播確認。",
+  "note": "148 BPM，首拍 1.093 秒。依指定影片的起音與音高數值量測：全曲固定速度，0–220 秒每 20 秒相位差在 ±30 毫秒內；第 1 拍由和聲與低音變換判定。第 98 小節（約 158.4 秒）起由 B♭ 升到 C，第 140 小節（約 226.5 秒）收尾。",
   "sources": [
     "https://www.youtube.com/watch?v=uTGPl8f-reQ",
     "https://chord4.com/tabs/33074",
     "https://chord4.com/tabs/32705",
     "https://chordify.net/chords/man-you-neng-li-i-am-strengthened-in-him-jing-baimv-zan-mei-zhi-quan-jing-bai-zan-mei-zhuan-ji-14-bu"
   ],
+  "verification": {
+    "scope": "YouTube 同步",
+    "method": "使用者實際播放確認",
+    "previousStatus": "Calibrated"
+  },
   "beats": [
     {
       "time": 1.093,

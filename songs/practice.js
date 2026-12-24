@@ -27,6 +27,9 @@ function target(n){return Math.max(0,n.getBoundingClientRect().top+scrollY-Math.
 function clear(){score.querySelectorAll('.mp-row-current,.mp-chord-current,.mp-chord-next').forEach(n=>n.classList.remove('mp-row-current','mp-paused','mp-chord-current','mp-chord-next'));lastRow=-2;lastChord=-2}
 // Read the displayed chord so the diagrams follow capo changes and fixed mode.
 const fingerings=typeof shapes==='object'?shapes:{Am7:'x02010',Dm7:'xx0211',G:'320003',Gm7:'353333',C:'x32010'};
+// 自訂和弦把所選按法放在譜面標記的 data-fret。
+const gripOf=c=>nodes[c?.row]?.markers[c?.marker]?.dataset.fret||fingerings[name(c)];
+const sameGrip=(a,b)=>name(a)===name(b)&&gripOf(a)===gripOf(b);
 const strip=dock.querySelector('.mp-chords');
 let shownBar=-2,beatCells=null,shownBeat=-2;
 function sheetClock(t){return mode==='youtube'?t-delay:t}
@@ -78,8 +81,8 @@ function measureSlots(i){
  const lyricCues=data.songId==='Gunjou'&&mode!=='fixed'&&!independent(data);
  let previous=null;
  for(;k<data.chords.length&&data.chords[k].time<end;k++){
-  const event=data.chords[k],label=name(event);
-  if(label===previous)continue;
+  const event=data.chords[k];
+  if(previous&&sameGrip(event,previous))continue;
   let slot=0;
   {
    for(let n=1;n<4;n++){
@@ -91,11 +94,11 @@ function measureSlots(i){
   }
   // In the lyric-timed score, a first cue on beat two represents the opening grip.
   if(previous===null&&lyricCues&&slot===1&&carry)slot=0;
-  if(previous===null&&slot>0&&carry&&name(carry)===label)slot=0;
-  slots[slot]=label;
-  previous=label;
+  if(previous===null&&slot>0&&carry&&sameGrip(carry,event))slot=0;
+  slots[slot]=event;
+  previous=event;
  }
- if(!slots[0]&&carry)slots[0]=name(carry);
+ if(!slots[0]&&carry)slots[0]=carry;
  return slots;
 }
 function showMeasures(index){
@@ -116,14 +119,16 @@ function showMeasures(index){
   meter.className='mp-meter';
   cell.append(meter);
   if(i===index)beatCells=meter.children;
-  measureSlots(i).forEach((label,n)=>{
+  measureSlots(i).forEach((event,n)=>{
+   const label=event&&name(event);
    const hand=document.createElement('div');
    hand.className='mp-hand';
    meter.append(hand);
    if(!label)return;
    hand.setAttribute('aria-label',bar.bar+' 小節第 '+(n+1)+' 拍 '+label);
-   const caption=document.createElement('b'),f=fingerings[label];
+   const caption=document.createElement('b'),f=gripOf(event);
    caption.textContent=label;
+   if(label.length>6)caption.style.fontSize='clamp(6px,'+Math.floor(150/label.length)+'cqw,13px)';
    hand.append(caption);
    if(typeof f==='string'&&/^[x0-9]{6}$/.test(f))hand.insertAdjacentHTML('beforeend',diagram(f));
    else if(label==='N.C.')hand.append('停刷');
@@ -171,5 +176,7 @@ el('videoJump').onclick=()=>videoPanel.scrollIntoView({block:'start',behavior:'s
 el('play').onclick=()=>running?stop():start();el('reset').onclick=()=>seek(0);el('minus').onclick=()=>changeTempo(bpm-5);el('plus').onclick=()=>changeTempo(bpm+5);el('bpm').onchange=()=>changeTempo(el('bpm').value);el('original').onclick=()=>changeTempo(original);el('lineBeats').onchange=()=>changeLine(el('lineBeats').value);el('lineDefault').onclick=()=>changeLine(defaultLine);el('countIn').onchange=()=>{countIn=el('countIn').checked;save()};el('auto').onclick=()=>{auto=!auto;save();updateControls();if(auto)render(pos,true)};el('mute').onclick=()=>{muted=!muted;if(master&&ctx)master.gain.setValueAtTime(muted?0:.3,ctx.currentTime);save();updateControls()};el('settings').onclick=()=>{const p=dock.querySelector('#mp-options');p.hidden=!p.hidden;el('settings').setAttribute('aria-expanded',!p.hidden);el('settings').textContent=p.hidden?'設定 ▾':'設定 ▴';resize()};el('mode').onchange=()=>setMode(el('mode').value);el('section').onchange=()=>seek(data.sections[+el('section').value].start+(mode==='youtube'?delay:0));el('visible').onclick=()=>{let nearest=0,dist=Infinity;nodes.forEach((x,i)=>{const d=Math.abs(x.node.getBoundingClientRect().top-Math.max(80,innerHeight-dock.offsetHeight)*.28);if(d<dist){dist=d;nearest=i}});seek(data.rows[nearest].start+(mode==='youtube'?delay:0))};el('seek').oninput=()=>{dragging=true;el('clock').textContent=fmt(+el('seek').value)+' / '+fmt(data.duration)};el('seek').onchange=()=>{dragging=false;seek(+el('seek').value)};el('a').onchange=el('b').onchange=loopInputs;el('markA').onclick=()=>{el('a').value=round(pos);loopInputs()};el('markB').onclick=()=>{el('b').value=round(pos);loopInputs()};el('loop').onclick=()=>{loopInputs();if(b-a>=.25){loop=!loop;updateControls()}};el('ytRate').onchange=()=>{if(ytReady)player.setPlaybackRate(+el('ytRate').value)};
 el('calibrate').onclick=()=>{el('cal').hidden=!el('cal').hidden;el('calibrate').setAttribute('aria-expanded',!el('cal').hidden);if(!el('cal').hidden)calOptions();resize()};el('kind').onchange=calOptions;el('event').onchange=calValue;el('capture').onclick=()=>{el('eventTime').value=round(mode==='youtube'&&ytReady?player.getCurrentTime()-(['start','end','chord'].includes(el('kind').value)?delay:0):pos)};el('apply').onclick=applyCal;el('export').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(timeline,null,2)+'\n'],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download=timeline.songId+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};el('import').onchange=async()=>{try{const f=el('import').files[0];if(!f)return;const d=JSON.parse(await f.text());if(!valid(d))throw Error('格式或時間順序不符');stop();d.status='Calibrated';delete d.verification;d.note=base.note+' 匯入的人工校正資料，未驗證。';timeline=syncDerived(d);const ok=write(calKey,timeline);useData();calOptions();el('calStatus').textContent=ok?'匯入成功並儲存在本機':'匯入成功，無法本機儲存'}catch(e){el('calStatus').textContent='匯入失敗：'+e.message}finally{el('import').value=''}};el('restore').onclick=()=>{if(!confirm('恢復原始時間軸？本機校正將被移除。'))return;stop();timeline=copy(base);try{localStorage.removeItem(calKey)}catch{}useData(true);calOptions();el('calStatus').textContent='已恢復原始時間軸'};
 new MutationObserver(()=>{collect();clear();if(data){markBars();render(pos,true)}}).observe(score,{childList:true});document.addEventListener('visibilitychange',()=>{if(document.hidden&&(running||starting))stop('切換頁面 · 暫停')});window.addEventListener('pagehide',()=>{if(data)stop()});window.addEventListener('beforeprint',()=>{if(data)stop()});
+score.addEventListener('mio:chords',()=>{if(!data)return;shownBar=-2;lastChord=-2;render(pos);if(!el('cal').hidden){const i=el('event').value;calOptions();el('event').value=i;calValue()}});
+window.mioPractice={diagram};window.mioChords?.relist();
 async function init(){collect();try{base=JSON.parse(document.getElementById('mp-timeline-fallback').textContent);if(location.protocol!=='file:'){try{const r=await fetch(cfg.timeline,{cache:'no-cache'});if(r.ok){const x=await r.json();if(valid(x))base=x}}catch{}}if(!valid(base))throw Error('時間軸與樂譜不符');const local=read(calKey,null);timeline=valid(local)?syncDerived(local):syncDerived(copy(base));el('section').replaceChildren(...sections.map((s,i)=>new Option(s.name,i)));const initialAuto=auto;auto=false;useData(true);clear();el('mode').value='youtube';setMode('youtube');auto=initialAuto;updateControls();el('status').textContent='準備練習';}catch(e){el('status').textContent='時間軸載入失敗：'+e.message;console.error(e)}}init();
 })();

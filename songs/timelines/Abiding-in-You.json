@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "songId": "Abiding-in-You",
   "videoId": "IKGazOdWmH4",
-  "status": "Calibrated",
+  "status": "Verified",
   "bpm": 66,
   "meter": 4,
   "duration": 197.021,
   "durationStatus": "exact",
   "firstBeat": 0.95,
   "tempoChanges": [],
-  "note": "依指定影片音訊量測：66 BPM、4/4，首拍 0.95 秒。第 1 至 45 小節前半為固定拍網；第 45 小節後半起漸慢，改用起音秒數，沒有明顯起音的拍（第 47 至 48 小節的延長、第 50 至 51 小節）為內插。和弦以公開譜為底，再用量測的低音與和聲核對。尚未經使用者實播確認。",
+  "note": "依指定影片音訊量測：66 BPM、4/4，首拍 0.95 秒。第 1 至 45 小節前半為固定拍網；第 45 小節後半起漸慢，改用起音秒數，沒有明顯起音的拍（第 47 至 48 小節的延長、第 50 至 51 小節）為內插。和弦以公開譜為底，再用量測的低音與和聲核對。",
   "sources": [
     "https://www.youtube.com/watch?v=IKGazOdWmH4",
     "https://cantonhymn.net/song/%E4%BD%8F%E5%9C%A8%E7%A5%A2%E8%A3%A1%E9%9D%A2/",
@@ -17,6 +17,11 @@
     "https://chordu.com/chords-tabs-%E4%BD%8F%E5%9C%A8%E4%BD%A0%E8%A3%A1%E9%9D%A2-%E8%AE%9A%E7%BE%8E%E4%B9%8B%E6%B3%89-id_SwOo8sFZQA8",
     "https://www.zanmei.ai/tab/658.html"
   ],
+  "verification": {
+    "scope": "YouTube 同步",
+    "method": "使用者實際播放確認",
+    "previousStatus": "Calibrated"
+  },
   "beats": [
     {
       "time": 0.95,

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "songId": "Our-Love",
   "videoId": "c0Yu_wz4KGw",
-  "status": "Calibrated",
+  "status": "Verified",
   "bpm": 68,
   "meter": 4,
   "duration": 286.941,
@@ -17,6 +17,11 @@
     "https://chord4.com/zh-hant/tabs/5092",
     "https://chordify.net/chords/f-i-r-songs/wo-men-de-ai-chords"
   ],
+  "verification": {
+    "scope": "YouTube 同步",
+    "method": "使用者實際播放確認",
+    "previousStatus": "Calibrated"
+  },
   "beats": [
     {
       "time": 3.727,
